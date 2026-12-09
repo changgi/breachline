@@ -47,15 +47,20 @@ def serve(directory: pathlib.Path, port: int = 0):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--shots", default="")
+    ap.add_argument("--url", default="", help="라이브 URL로 검증할 때")
     args = ap.parse_args()
 
     shots = pathlib.Path(args.shots) if args.shots else None
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
 
-    httpd = serve(ROOT)
-    port = httpd.server_address[1]
-    url = f"http://127.0.0.1:{port}/index.html"
+    if args.url:
+        httpd = None
+        url = args.url.rstrip("/") + "/"
+    else:
+        httpd = serve(ROOT)
+        port = httpd.server_address[1]
+        url = f"http://127.0.0.1:{port}/index.html"
 
     results: list[tuple[str, bool, str]] = []
     errors: list[str] = []
@@ -78,7 +83,7 @@ def main() -> int:
 
         check("응답 200", page.title().startswith("Breachline"), page.title())
         check("h1 하나", page.locator("h1").count() == 1)
-        check("대장 자동 판정 — 입력 상태", "대상 5,312명" in page.inner_text("#input-status"), page.inner_text("#input-status"))
+        check("대장 자동 판정 — 입력 상태", "대상 5,312명" in page.inner_text("#input-status") and "NaN" not in page.inner_text("#input-status"), page.inner_text("#input-status"))
         check("표본 점수 62.0", abs(float(page.inner_text("#score")) - 62.0) < 0.05, page.inner_text("#score"))
         check("등급 C", page.inner_text("#grade") == "C", page.inner_text("#grade"))
         check("발견 9건", page.locator("#findings li").count() == 9, str(page.locator("#findings li").count()))

@@ -291,6 +291,7 @@ export function analyze(text, options = {}) {
     maxHours: noticeHours.length ? Math.max(...noticeHours) : null,
     from: rows.map((r) => r.aware).filter(Boolean).sort((a, b) => a.ms - b.ms)[0]?.iso || null,
     to: rows.map((r) => r.aware).filter(Boolean).sort((a, b) => b.ms - a.ms)[0]?.iso || null,
+    findings: findings.length,
     high, med: findings.filter((f) => f.severity === "med").length, low: findings.filter((f) => f.severity === "low").length,
   };
 

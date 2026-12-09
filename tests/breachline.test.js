@@ -190,6 +190,7 @@ describe("점수·표본", () => {
     expect(r.stats.onTime).toBe(4);
     expect(r.stats.maxHours).toBe(98);
     expect(r.stats.required).toBe(3);
+    expect(r.stats.findings).toBe(9);
   });
   it("사고 상태가 사건별로 표시된다", () => {
     const r = analyze(busy);
