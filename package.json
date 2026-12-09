@@ -1,0 +1,16 @@
+{
+  "name": "breachline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Breachline — 개인정보 유출 사고 대장에서 72시간 통지·통지 6항목·신고 대상과 기한·기록을 가려 통보 상태와 보고 문장을 만드는 정적 도구 (KO/EN, 전송 0)",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run --pool=forks",
+    "e2e": "python3 scripts/e2e_check.py",
+    "check": "python3 harness/check.py"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}

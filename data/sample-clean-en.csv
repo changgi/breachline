@@ -1,0 +1,6 @@
+Case,Aware,Leak,Data,Unique ID,Sensitive,Intrusion,People,Notified,Method,N item,N scale,N cause,N action,N remedy,N contact,Post days,Reported,Agency,Department,Owner,Action
+B-2026-101,2026-10-05 09:00,2026-10-04 18:00,name and phone,No,No,No,320,2026-10-06 11:00,Electronic,Yes,Yes,Yes,Yes,Yes,Yes,0,,,Privacy office,Privacy officer,Recalled and deleted at the recipient
+B-2026-102,2026-10-12 14:00,2026-10-11,resident number,Yes,No,No,88,2026-10-13 09:30,Letter,Yes,Yes,Yes,Yes,Yes,Yes,0,2026-10-14 10:00,KISA,Privacy office,Privacy officer,Account blocked and deletion requested
+B-2026-103,2026-10-20 10:00,2026-10-19,account number,No,No,No,"1,450",2026-10-21 08:00,Electronic,Yes,Yes,Yes,Yes,Yes,Yes,0,2026-10-22 09:00,KISA,Security team,Security officer,Password reset and access blocked
+B-2026-104,2026-11-02 16:00,2026-11-01,phone number,No,No,No,45,2026-11-03 10:00,Phone,Yes,Yes,Yes,Yes,Yes,Yes,0,,,Privacy office,Privacy officer,Dispatch cancelled and recalled
+B-2026-105,2026-11-10 09:30,2026-11-09,name,No,No,No,12,2026-11-10 15:00,Letter,Yes,Yes,Yes,Yes,Yes,Yes,0,,,Privacy office,Privacy officer,Access rights revoked

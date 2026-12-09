@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breachline — 유출은 알게 된 때부터 72시간</title>
+<meta name="description" content="개인정보 유출 사고 대장을 붙이면, 인지 후 72시간 안의 통지·통지 6항목·신고 대상과 기한·기록을 견주어 통보 상태와 보고 문장을 만듭니다. 대장은 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/breachline/">
+<meta name="theme-color" content="#eef0e9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Breachline">
+<meta property="og:title" content="유출은 알게 된 때부터 72시간">
+<meta property="og:description" content="인지 후 72시간 통지·통지 6항목·신고 대상과 기한을 한 화면에서 견줍니다. 대장은 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/breachline/">
+<meta property="og:image" content="https://changgi.github.io/breachline/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Breachline 화면 — 사고별 72시간 통지 시한과 통지 6항목">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Breachline — 유출은 알게 된 때부터 72시간">
+<meta name="twitter:description" content="통지 시한·6항목·신고 대상 판정을 한 화면에서. 브라우저 안에서만.">
+<meta name="twitter:image" content="https://changgi.github.io/breachline/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #1f5148; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">대장 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Breachline 홈">
+      <span class="brand__mark" aria-hidden="true">72h</span>
+      <span class="brand__name"><b>Breachline</b><span>유출 통보·신고 판정</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">대장</a>
+      <a href="#scorecard">판정</a>
+      <a href="#clock">시한</a>
+      <a href="#notice">통지</a>
+      <a href="#report">신고</a>
+      <a href="#fixes">할 일</a>
+      <a href="#memo">보고서</a>
+      <a href="#method">규칙</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">The clock starts when you know</p>
+      <h1 id="hero-title">알게 된 때부터<br>72시간이 시작된다</h1>
+      <p class="lede">개인정보 유출 사고 대장을 그대로 넣으면, 인지한 때부터 72시간 안에 정보주체에게 통지했는지, 통지에 법이 정한 여섯 가지가 들어갔는지, 신고 대상인데 신고하지 않았거나 늦지 않았는지를 견줍니다. 유출은 발견이 늦으면 통보도 늦고, 통보가 늦으면 그 사실 자체가 두 번째 사고가 됩니다. 대장은 저장되지도 전송되지도 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-busy" type="button">바로 판정하기</button>
+        <a class="btn ghost" href="#input">내 대장 넣기</a>
+        <a class="btn ghost" href="#method">판정 규칙</a>
+      </div>
+      <ul class="proof">
+        <li><b>72시간</b><span>통지·신고</span></li>
+        <li><b>6</b><span>통지 항목</span></li>
+        <li><b>0</b><span>전송</span></li>
+        <li><b>0원</b><span>비용</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="유출 사고 대장 판정 요약">
+      <div class="specimen__head">
+        <b>대장 · 한빛기록원 2026년 11월</b>
+        <span>사고 7건 · 대상 5,312명</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">C</span>
+          <span class="specimen__num">62.0</span>
+          <span class="specimen__unit">/ 100<br>발견 9건</span>
+        </div>
+        <ul class="axis-mini" aria-label="네 축">
+          <li data-on="0"><i></i>시한</li>
+          <li data-on="1"><i></i>통지 내용</li>
+          <li data-on="1"><i></i>신고</li>
+          <li data-on="1"><i></i>기록</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>사고</th><th>인지</th><th>경과</th></tr></thead>
+          <tbody>
+            <tr><td>B-2026-111</td><td>11-06</td><td>98시간</td></tr>
+            <tr><td>B-2026-112</td><td>11-12</td><td>통지 없음</td></tr>
+            <tr><td>B-2026-114</td><td>11-22</td><td>17시간</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>72시간 초과 <b>1</b></span><span>통지 없음 <b>1</b></span><span>신고 없음 <b>1</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 대장</p>
+      <h2 id="input-title">유출 사고 대장을 그대로</h2>
+      <p class="sec__lede">한 행이 한 건의 사고입니다. 인지일시와 통지일시만 있으면 72시간을 세고, 통지 여섯 항목과 신고 대상 여부는 칸에 적힌 대로 읽습니다. 엑셀에서 복사한 표를 붙여넣어도 됩니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>유출 사고 대장</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/plain"><span>대장 파일 고르기</span></label>
+        <button class="btn small ghost" id="sample-busy-2" type="button">표본 — 손볼 곳이 많은 달</button>
+        <button class="btn small ghost" id="sample-clean" type="button">표본 — 잘 관리된 달</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">판정하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="doc-text">유출 사고 대장</label>
+      <textarea id="doc-text" cols="120" rows="12" spellcheck="false"></textarea>
+      <div class="toolbar toolbar--after">
+        <label class="field" for="notice-limit"><span>통지 기한(시간)</span></label>
+        <input class="text-input narrower" id="notice-limit" type="number" min="1" max="168" step="1" value="72">
+        <label class="field" for="report-limit"><span>신고 기한(시간)</span></label>
+        <input class="text-input narrower" id="report-limit" type="number" min="1" max="168" step="1" value="72">
+        <label class="field" for="post-limit"><span>공고 게시(일)</span></label>
+        <input class="text-input narrower" id="post-limit" type="number" min="1" max="90" step="1" value="30">
+        <label class="field" for="report-threshold"><span>신고 인원 기준</span></label>
+        <input class="text-input" id="report-threshold" type="number" min="1" step="100" value="1000">
+      </div>
+      <p class="hint" id="input-hint">머리글 <code>사고번호, 인지일시, 유출시점, 유출항목, 고유식별, 민감정보, 불법접근, 대상인원, 통지일시, 통지방법, 통지항목, 통지규모, 통지경위, 통지대책, 통지구제, 통지연락처, 게시일수, 신고일시, 신고기관, 담당부서, 담당자, 조치</code> — 날짜는 <code>2026-11-06 08:00</code>, <code>2026.11.06</code>, <code>11/06</code>을 읽습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 판정</p>
+      <h2 id="score-title">이 대장이 통보를 설명할 수 있나</h2>
+      <p class="sec__lede">점수는 네 축의 합입니다. 점수와 별도로, 이 대장으로는 알 수 없는 것(정보주체별 도달 여부, 신고서 내용의 사실성)을 늘 함께 적습니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>판정 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>네 축</h3><span class="panel__note" id="axes-note">—</span></div>
+        <div class="axes" id="axis-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="clock" class="sec" aria-labelledby="clock-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 시한</p>
+      <h2 id="clock-title">인지에서 통지까지 몇 시간</h2>
+      <p class="sec__lede">막대는 인지한 때부터 통지한 때까지입니다. 세로선이 법정 72시간이고, 선을 넘은 막대는 그만큼 늦은 통지입니다. 통지하지 않은 사고는 막대 없이 표시됩니다.</p>
+    </div>
+
+    <ul class="vc-kpis" id="clock-kpis">
+      <li><b id="k-cases">0</b><span>사고</span></li>
+      <li><b id="k-people">0</b><span>대상 인원</span></li>
+      <li><b id="k-ontime">0</b><span>72시간 내 통지</span></li>
+      <li><b id="k-max">—</b><span>최장 경과</span></li>
+      <li><b id="k-required">0</b><span>신고 대상</span></li>
+    </ul>
+
+    <div class="panel">
+      <div class="panel__head"><h3>통지 시한</h3><span class="panel__note" id="clock-note">—</span></div>
+      <div class="clock" id="clock-chart" aria-live="polite"></div>
+      <ul class="legend legend--inline">
+        <li data-k="ok"><i></i>72시간 안</li>
+        <li data-k="late"><i></i>72시간 초과</li>
+        <li data-k="limit"><i></i>법정 72시간</li>
+      </ul>
+      <div class="table-scroll">
+        <table class="grid grid--clock" id="clock-table">
+          <thead><tr><th>사고</th><th>인지</th><th>통지</th><th>경과</th><th>대상</th><th>판정</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="notice" class="sec sec--alt" aria-labelledby="notice-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 통지</p>
+      <h2 id="notice-title">여섯 항목이 다 들어갔나</h2>
+      <p class="sec__lede">통지는 짧은 안내가 아니라 여섯 항목을 담은 고지입니다. 찬 원은 대장에 적혀 있는 항목, 빈 원은 빠진 항목입니다. 하나가 빠지면 정보주체는 무엇이 유출됐는지, 무엇을 해야 하는지 알 수 없습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>통지 6항목</h3><span class="panel__note" id="notice-note">—</span></div>
+      <div class="notice-matrix" id="notice-matrix"></div>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 신고</p>
+      <h2 id="report-title">신고 대상인가, 신고했나</h2>
+      <p class="sec__lede">정보주체 1천명 이상, 민감정보·고유식별정보, 외부의 불법 접근 가운데 하나라도 해당하면 보호위원회나 한국인터넷진흥원에 72시간 안에 신고해야 합니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>신고 판정</h3><span class="panel__note" id="report-note">—</span></div>
+      <div class="table-scroll">
+        <table class="grid grid--report" id="report-table">
+          <thead><tr><th>사고</th><th>대상 인원</th><th>신고 사유</th><th>신고일시</th><th>경과</th><th>신고기관</th><th>판정</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fixes" class="sec sec--alt" aria-labelledby="fixes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 할 일</p>
+      <h2 id="fixes-title">지금 먼저 할 세 가지</h2>
+      <p class="sec__lede">시한은 지나면 되돌릴 수 없으므로 시한 축부터 봅니다. 고친 뒤 같은 대장으로 다시 판정해, 남은 사고의 경과 시간이 그대로인지 확인하세요.</p>
+    </div>
+    <div class="fixes" id="fix-cards"></div>
+    <div class="panel">
+      <div class="panel__head"><h3>확인 목록</h3><span class="panel__note" id="fix-note">—</span></div>
+      <ol class="report" id="fix-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="memo" class="sec" aria-labelledby="memo-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">07 — 보고서</p>
+      <h2 id="memo-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">문장마다 그 숫자가 나온 조건(인지 기간·사고 수·대상 인원·기한)을 함께 적습니다. 이 보고서는 통지의 도달과 신고서의 내용을 판정하지 않고, 대장의 상태만 남깁니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">08 — 규칙</p>
+      <h2 id="method-title">무엇을 세고, 무엇은 세지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>시계는 인지한 때에 시작된다</h3>
+        <p>통지는 유출을 알게 된 때부터 72시간 안에, 신고도 같은 72시간 안에 해야 합니다. 이 도구는 대장에 적힌 인지일시를 기산점으로 삼습니다. 인지일시가 비어 있으면 시한을 셀 수 없으므로 그 자체를 지적으로 남깁니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>통지는 여섯 항목을 담는다</h3>
+        <p>유출된 개인정보의 항목, 유출 시점과 경위, 피해 최소화 대책·조치와 결과, 정보주체가 할 수 있는 피해 최소화 방법과 구제 절차, 담당부서·담당자와 연락처 — 그리고 규모. 여섯 칸 가운데 빠진 것이 있으면 통지 내용 축에서 셉니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>신고는 대상부터 가린다</h3>
+        <p>1천명 이상, 민감정보·고유식별정보, 외부의 불법 접근 가운데 하나라도 해당하면 신고 대상입니다. 대상인데 신고가 없거나 72시간을 넘기면 높음으로, 대상이 아닌데 신고했으면 확인할 자리로 남깁니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f5148" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 4-6"/></svg>
+      <p>이 도구는 대장만 읽습니다. 통지가 정보주체 각자에게 닿았는지, 신고서에 적은 내용이 사실과 맞는지, 유출 규모가 실제와 같은지는 확인하지 못합니다. 기관의 기준이 이 도구보다 엄하면 그 기준으로 읽으세요. 모든 표본은 가상 기관의 가상 사고입니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Breachline</strong>
+        <p>개인정보 유출 사고 대장에서 72시간 통지·통지 6항목·신고 대상과 기한·기록을 가려 통보 상태와 보고 문장을 만드는 정적 페이지입니다. 대장을 저장하거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/breachline">GitHub 저장소</a>
+        <a href="https://github.com/changgi/breachline/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/breachline/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 규칙</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#f7ecdc;color:#6f3f10">이 도구는 브라우저에서 대장을 읽습니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261209a"></script>
+</body>
+</html>
