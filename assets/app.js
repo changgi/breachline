@@ -1,7 +1,7 @@
 /*!
  * app.js — Breachline 화면. 셈은 breachline.js, 이 파일은 입력·그리기·내보내기만 한다.
  */
-import { analyze, toCsv, reportLines, NOTICE_ITEMS, VERSION, RULE_DATE } from "./breachline.js";
+import { analyze, toCsv, reportLines, NOTICE_ITEMS, VERSION, RULE_DATE } from "./breachline.js?v=1.0.0";
 import { sample } from "../data/samples.js";
 
 const $ = (s) => document.querySelector(s);
